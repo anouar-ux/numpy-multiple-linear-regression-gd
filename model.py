@@ -354,6 +354,12 @@ def score_lr_model(model, X, y):
 
     return evaluate_regression(y, ypred)
 
-# Step 28 - compare_with_normal_equation (not yet solved)
-# TODO: implement
+# Step 28 - compare_with_normal_equation
+def compare_with_normal_equation(model):
+    # TODO: Return the L2 distance between GD and normal-equation weights.
+    n_w,w=model['normal_weights'],model['weights']
+
+    d= weights_l2_distance(n_w, w)
+
+    return d
 
