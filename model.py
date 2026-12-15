@@ -334,8 +334,17 @@ def fit_lr_model(model, X_train, y_train, X_val, y_val):
     model['val_losses'] = val_losses
     return model
 
-# Step 26 - predict_lr_model (not yet solved)
-# TODO: implement
+# Step 26 - predict_lr_model
+def predict_lr_model(model, X):
+    # TODO: Return predicted targets for raw X using the fitted model.
+    weights=model['weights']
+    mean,std=model['mean'],model['std']
+
+    newX=prepare_design_matrix(X, mean, std)
+
+    ypred=predict_linear(newX, weights)
+
+    return ypred
 
 # Step 27 - score_lr_model (not yet solved)
 # TODO: implement
