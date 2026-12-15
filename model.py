@@ -31,8 +31,19 @@ def shuffle_xy(X, y, seed=42):
     idx=np.random.permutation(n)
     return (X[idx,:],y[idx])
 
-# Step 2 - split_train_val_test (not yet solved)
-# TODO: implement
+# Step 2 - split_train_val_test
+def split_train_val_test(X, y, train_frac=0.6, val_frac=0.2):
+    # TODO: Slice already-shuffled data into contiguous train/val/test partitions...
+    n=X.shape[0]
+    n_train=int(n*train_frac)
+    n_val=int(n*val_frac)
+    n_test=n-(n_val+n_train)
+
+    X_train,y_train= X[:n_train,:],y[:n_train]
+    X_val,y_val=X[n_train:n_train+n_val,:],y[n_train:n_train+n_val]
+    X_test,y_test=X[n-n_test:,:],y[n-n_test:]
+
+    return (X_train, y_train, X_val, y_val, X_test, y_test)
 
 # Step 3 - compute_feature_stats (not yet solved)
 # TODO: implement
