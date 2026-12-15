@@ -246,8 +246,15 @@ def root_mean_squared_error(y_true, y_pred):
 
     return np.sqrt(np.mean(SE))
 
-# Step 20 - r_squared (not yet solved)
-# TODO: implement
+# Step 20 - r_squared
+def r_squared(y_true, y_pred):
+    # TODO: Compute the coefficient of determination R^2.
+    SE,ME=np.mean((y_true-y_pred)**2),np.mean((y_true-np.mean(y_true))**2)
+
+    if ME==0:
+        return float("nan")
+
+    return 1-SE/ME
 
 # Step 21 - evaluate_regression (not yet solved)
 # TODO: implement
