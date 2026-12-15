@@ -150,8 +150,20 @@ def epoch_train_val_losses(X_train, y_train, X_val, y_val, weights):
     y_t_pred,y_v_pred=X_train@weights,X_val@weights
     return(mse_loss(y_train,y_t_pred),mse_loss(y_val,y_v_pred))
 
-# Step 14 - update_early_stop_state (not yet solved)
-# TODO: implement
+# Step 14 - update_early_stop_state
+def update_early_stop_state(val_loss, best_val_loss, wait, weights, best_weights, patience):
+    # TODO: Update best weights and patience counter; signal stop when val loss stalls...
+    if val_loss<best_val_loss:
+        wait=0
+        best_val_loss=val_loss
+        best=weights.copy()
+        return (best_val_loss,wait,best,False)
+    
+    else:
+        wait+=1
+        stop=wait>=patience
+
+    return (best_val_loss,wait,best_weights,stop)
 
 # Step 15 - init_training_state (not yet solved)
 # TODO: implement
