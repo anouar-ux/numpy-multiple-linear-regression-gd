@@ -301,8 +301,38 @@ def create_lr_model(learning_rate=0.01, epochs=1000, patience=50,
         'val_losses': [],
     }
 
-# Step 25 - fit_lr_model (not yet solved)
-# TODO: implement
+# Step 25 - fit_lr_model
+def fit_lr_model(model, X_train, y_train, X_val, y_val):
+    # 1) Stats de standardisation sur le TRAIN uniquement (pas de fuite de la val)
+    mu, std = compute_feature_stats(X_train)
+
+    # 2) Matrices de design (n, d+1) : z-score puis colonne de biais
+    X_train_design = prepare_design_matrix(X_train, mu, std)
+    X_val_design = prepare_design_matrix(X_val, mu, std)
+
+    # 3) Descente de gradient batch avec les hyperparamètres stockés
+    lr, epochs = model['learning_rate'], model['epochs']
+    patience, seed = model['patience'], model['seed']
+    weights, train_losses, val_losses = train_batch_gd(
+        X_train_design, y_train, X_val_design, y_val,
+        lr, epochs, patience, seed=seed)
+
+    # 4) Solution fermée. Si X^T X est singulière (features colinéaires ou
+    # constantes), solve échoue : on prend alors la solution de norme minimale
+    # via la pseudo-inverse, qui minimise aussi le MSE.
+    try:
+        normal_weights = normal_equation(X_train_design, y_train)
+    except np.linalg.LinAlgError:
+        normal_weights = np.linalg.pinv(X_train_design) @ y_train
+
+    # 5) Écriture dans le MÊME dict (hyperparamètres conservés)
+    model['mean'] = mu
+    model['std'] = std
+    model['weights'] = weights
+    model['normal_weights'] = normal_weights
+    model['train_losses'] = train_losses
+    model['val_losses'] = val_losses
+    return model
 
 # Step 26 - predict_lr_model (not yet solved)
 # TODO: implement
