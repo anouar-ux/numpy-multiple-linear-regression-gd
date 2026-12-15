@@ -266,8 +266,15 @@ def evaluate_regression(y_true, y_pred):
 
     return D
 
-# Step 22 - learning_curve_data (not yet solved)
-# TODO: implement
+# Step 22 - learning_curve_data
+def learning_curve_data(train_losses, val_losses):
+    # TODO: Return epoch indices and loss series for external plotting...
+    n = len(train_losses)
+
+    train_list=[float(x) for x in train_losses]
+    val_list=[float(x) for x in val_losses]
+
+    return(list(range(1, n + 1)),train_list, val_list)
 
 # Step 23 - weights_l2_distance (not yet solved)
 # TODO: implement
